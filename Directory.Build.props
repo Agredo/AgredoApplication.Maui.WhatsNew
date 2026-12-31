@@ -1,0 +1,42 @@
+<Project>
+	<PropertyGroup>
+		<!-- An app can set MauiTargetFrameworks globally (-p:MauiTargetFrameworks=…) to build for one platform only. -->
+		<!-- The Windows version is the lowest that MAUI supports, because apps can only use packages with the same or a lower one. -->
+		<MauiTargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</MauiTargetFrameworks>
+		<MauiTargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(MauiTargetFrameworks);net11.0-windows10.0.19041.0</MauiTargetFrameworks>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<MauiVersion>11.0.10</MauiVersion>
+
+		<Version>0.1.0</Version>
+		<Authors>Agredo</Authors>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<RepositoryUrl>https://github.com/Agredo/AgredoApplication.Maui.WhatsNew</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Agredo/AgredoApplication.Maui.WhatsNew</PackageProjectUrl>
+		<PackageTags>maui;whats-new;changelog;release-notes;dialog</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<!-- Not every public member and parameter needs a comment. -->
+		<NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(UseMaui)' != 'true'
+					And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'windows'">
+		<IsRidAgnostic>true</IsRidAgnostic>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(IsPackable)' != 'false'">
+		<None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
+</Project>

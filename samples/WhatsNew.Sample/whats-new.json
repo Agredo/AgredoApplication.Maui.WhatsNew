@@ -1,0 +1,37 @@
+{
+  "releases": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-31",
+      "title": { "en": "Share your lists", "de": "Teile deine Listen" },
+      "changes": [
+        {
+          "kind": "feature",
+          "title": { "en": "Sharing", "de": "Teilen" },
+          "text": { "en": "Send a list to a friend. Both of you see every change.", "de": "Schick eine Liste an Freunde. Ihr seht beide jede Änderung." }
+        },
+        {
+          "kind": "feature",
+          "title": { "en": "Widget", "de": "Widget" },
+          "text": { "en": "Your next three tasks on the home screen.", "de": "Deine nächsten drei Aufgaben auf dem Startbildschirm." }
+        },
+        { "kind": "improvement", "text": { "en": "Long lists scroll more smoothly.", "de": "Lange Listen lassen sich flüssiger scrollen." } },
+        { "kind": "fix", "text": { "en": "Reminders also arrive after a restart of the phone.", "de": "Erinnerungen kommen auch nach einem Neustart des Handys." } }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-15",
+      "title": { "en": "Reminders", "de": "Erinnerungen" },
+      "changes": [
+        { "kind": "feature", "text": { "en": "Tasks can remind you, at a time or at a place.", "de": "Aufgaben können dich erinnern, zu einer Uhrzeit oder an einem Ort." } },
+        { "kind": "improvement", "text": { "en": "Dark mode with better contrast.", "de": "Dunkler Modus mit besserem Kontrast." } }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-10-01",
+      "changes": [{ "kind": "feature", "text": { "en": "The first version.", "de": "Die erste Version." } }]
+    }
+  ]
+}

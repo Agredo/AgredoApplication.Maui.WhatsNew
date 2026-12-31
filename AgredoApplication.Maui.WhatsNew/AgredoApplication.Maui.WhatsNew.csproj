@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks>net11.0;$(MauiTargetFrameworks)</TargetFrameworks>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<Description>A “What’s new” dialog for .NET MAUI: shows the release notes once after an update.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\AgredoApplication.WhatsNew\AgredoApplication.WhatsNew.csproj" />
+	</ItemGroup>
+</Project>
