@@ -1,7 +1,8 @@
 using AgredoApplication.WhatsNew;
 using Microsoft.Maui.Controls.PlatformConfiguration;
-using Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;
 using Microsoft.Maui.Controls.Shapes;
+using AppleModalStyle = Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.UIModalPresentationStyle;
+using ApplePage = Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page;
 
 namespace AgredoApplication.Maui.WhatsNew;
 
@@ -23,7 +24,7 @@ internal sealed class WhatsNewPage : ContentPage
         NavigationPage.SetHasNavigationBar(this, false);
 
         // Otherwise the iPhone takes the page below away, and the scrim lies on black.
-        On<iOS>().SetModalPresentationStyle(UIModalPresentationStyle.OverFullScreen);
+        ApplePage.SetModalPresentationStyle(On<iOS>(), AppleModalStyle.OverFullScreen);
 
         var notes = new VerticalStackLayout { Spacing = theme.Spacing * 2 };
         foreach (var release in releases)
