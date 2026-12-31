@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AgredoApplication.WhatsNew/AgredoApplication.WhatsNew.csproj" />
+  <Project Path="AgredoApplication.Maui.WhatsNew/AgredoApplication.Maui.WhatsNew.csproj" />
+  <Project Path="AgredoApplication.WhatsNew.Tests/AgredoApplication.WhatsNew.Tests.csproj" />
+  <Project Path="samples/WhatsNew.Sample/WhatsNew.Sample.csproj" />
+</Solution>

@@ -1,0 +1,133 @@
+name: Publish
+
+# Every merged pull request publishes a new version on nuget.org and creates a GitHub release.
+# .github/scripts/next_version.py decides about the version: the labels "minor", "major" and "no-release" change it.
+on:
+  push:
+    branches: [ '**' ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      step:
+        description: Which part of the version goes up
+        type: choice
+        options: [ patch, minor, major ]
+
+permissions:
+  contents: read
+
+# One after the other, so two merges never get the same version.
+concurrency:
+  group: publish-${{ github.ref }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+      release: ${{ steps.next.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: next
+        run: python3 .github/scripts/next_version.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN: main
+          FIRST: 0.1.0
+          STEP: ${{ inputs.step }}
+
+  pack:
+    # Windows can build the libraries for all platforms.
+    needs: version
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet test --project AgredoApplication.WhatsNew.Tests/AgredoApplication.WhatsNew.Tests.csproj
+      - run: dotnet workload install maui
+      - name: Pack
+        shell: bash
+        run: |
+          for project in AgredoApplication.WhatsNew AgredoApplication.Maui.WhatsNew; do
+            dotnet pack $project/$project.csproj -c Release -p:Version=${VERSION:-0.0.0-check} -o packages
+          done
+          ls -l packages
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+      - name: Look into the packages
+        shell: python
+        run: |
+          import glob, zipfile
+          for file in glob.glob("packages/*.nupkg"):
+              names = zipfile.ZipFile(file).namelist()
+              print("==", file, *[name for name in names if name.endswith((".dll", ".md"))], sep="\n")
+              print(zipfile.ZipFile(file).read(next(name for name in names if name.endswith(".nuspec"))).decode("utf-8-sig"))
+              assert "README.md" in names
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: packages/
+
+  publish:
+    if: needs.version.outputs.version != ''
+    needs: [ version, pack ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # For the release.
+      id-token: write # For trusted publishing: nuget.org hands out a key for one hour, nothing is stored here.
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+      # nuget.org sometimes fails for a moment, so signing in gets three tries.
+      - uses: NuGet/login@v1
+        id: login1
+        continue-on-error: true
+        with:
+          user: Agredo # The profile name on nuget.org
+      - if: steps.login1.outcome == 'failure'
+        run: sleep 60
+      - uses: NuGet/login@v1
+        if: steps.login1.outcome == 'failure'
+        id: login2
+        continue-on-error: true
+        with:
+          user: Agredo # The profile name on nuget.org
+      - if: steps.login2.outcome == 'failure'
+        run: sleep 240
+      - uses: NuGet/login@v1
+        if: steps.login2.outcome == 'failure'
+        id: login3
+        with:
+          user: Agredo # The profile name on nuget.org
+      # The core first, because the others need it. Symbol packages are sent along.
+      - name: Publish on nuget.org
+        run: |
+          for file in AgredoApplication.WhatsNew.$VERSION AgredoApplication.Maui.WhatsNew.$VERSION; do
+            dotnet nuget push "packages/$file.nupkg" --api-key "$KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done
+        env:
+          KEY: ${{ steps.login1.outputs.NUGET_API_KEY || steps.login2.outputs.NUGET_API_KEY || steps.login3.outputs.NUGET_API_KEY }}
+      # Last, so a version that could not be published gets no release and the next run tries it again.
+      - name: Create the release
+        if: needs.version.outputs.release == 'true'
+        run: gh release create "v$VERSION" packages/*.nupkg --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

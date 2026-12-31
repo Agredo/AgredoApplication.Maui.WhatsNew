@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Release notes of an app, and which of them the user has not seen yet. Without any user interface.</Description>
+  </PropertyGroup>
+</Project>

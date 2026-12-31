@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks>$(MauiTargetFrameworks)</TargetFrameworks>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>WhatsNew.Sample</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<IsPackable>false</IsPackable>
+		<ApplicationTitle>WhatsNew Sample</ApplicationTitle>
+		<ApplicationId>com.agredoapplication.whatsnewsample</ApplicationId>
+		<ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
+		<ApplicationVersion>3</ApplicationVersion>
+		<WindowsPackageType>None</WindowsPackageType>
+	</PropertyGroup>
+	<ItemGroup>
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#12324A" />
+		<MauiSplashScreen Include="Resources\AppIcon\appiconfg.svg" Color="#12324A" BaseSize="128,128" />
+		<EmbeddedResource Include="whats-new.json" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\AgredoApplication.Maui.WhatsNew\AgredoApplication.Maui.WhatsNew.csproj" />
+	</ItemGroup>
+</Project>
