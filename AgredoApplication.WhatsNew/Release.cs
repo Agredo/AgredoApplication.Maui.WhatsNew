@@ -11,6 +11,14 @@ public enum ChangeKind
 public sealed record Change(ChangeKind Kind, LocalText Text)
 {
     public LocalText Title { get; init; } = LocalText.Empty;
+
+    /// <summary>
+    /// Where the change exists, such as "android", "ios", "maccatalyst" or "windows". Empty for everywhere. A Mac with
+    /// Mac Catalyst also counts as "ios".
+    /// </summary>
+    public IReadOnlyList<string> Platforms { get; init; } = [];
+
+    internal bool IsHere => Platforms.Count == 0 || Platforms.Any(OperatingSystem.IsOSPlatform);
 }
 
 /// <summary>A version of the app and what it brought.</summary>

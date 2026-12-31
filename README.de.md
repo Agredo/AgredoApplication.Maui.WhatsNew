@@ -45,6 +45,7 @@ ViewModels und Services in eigenen Projekten brauchen nur `AgredoApplication.Wha
 | `kind` | `feature` (neu), `improvement` (verbessert) oder `fix` (behoben) |
 | `title` | freiwillig, für eine Version und für eine Änderung |
 | `text` | was sich geändert hat |
+| `platforms` | freiwillig, für eine Änderung, die es nur auf manchen Systemen gibt, etwa `["android", "ios"]`. Außerdem `maccatalyst`, `windows` und `linux` |
 
 Ein Text ist entweder eine Zeichenkette für alle oder einer pro Sprache. Fehlt eine Sprache, erscheint der englische Text, sonst der erste. Die Reihenfolge der Versionen ist egal.
 
