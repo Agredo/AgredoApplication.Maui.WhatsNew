@@ -98,6 +98,29 @@ public sealed class WhatsNewTests : IDisposable
     }
 
     [Fact]
+    public async Task Changes_of_other_platforms_stay_out()
+    {
+        var here = OperatingSystem.IsWindows() ? "windows" : OperatingSystem.IsMacOS() ? "macos" : "linux";
+        var service = new WhatsNewService("1.2", () => ReleaseNotes.FromJson($$"""
+            [
+              { "version": "1.1", "changes": [{ "kind": "fix", "text": "Elsewhere", "platforms": ["tvos"] }] },
+              {
+                "version": "1.2",
+                "changes": [
+                  { "kind": "fix", "text": "Elsewhere", "platforms": ["tvos", "browser"] },
+                  { "kind": "fix", "text": "Here", "platforms": ["tvos", "{{here}}"] },
+                  { "kind": "fix", "text": "Everywhere" }
+                ]
+              }
+            ]
+            """), store);
+
+        Assert.Equal(["Here", "Everywhere"], Assert.Single(service.GetAll()).Changes.Select(change => change.Text.Value));
+        await store.SaveAsync("1.0");
+        Assert.Equal(["1.2"], Versions(await service.GetUnseenAsync()));
+    }
+
+    [Fact]
     public void Json_contains_versions_kinds_and_languages()
     {
         var notes = ReleaseNotes.FromJson("""

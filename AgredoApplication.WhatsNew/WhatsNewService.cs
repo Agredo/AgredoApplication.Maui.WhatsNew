@@ -9,7 +9,7 @@ public interface IWhatsNewService
     /// </summary>
     Task<IReadOnlyList<Release>> GetUnseenAsync();
 
-    /// <summary>The notes of the running version and everything before it, newest first.</summary>
+    /// <summary>The notes of the running version and everything before it, newest first, without changes of other platforms.</summary>
     IReadOnlyList<Release> GetAll();
 
     /// <summary>
@@ -39,7 +39,13 @@ public sealed class WhatsNewService(string version, Func<ReleaseNotes> notes, IW
     }
 
     // The file may already have notes for the next version.
-    public IReadOnlyList<Release> GetAll() => [.. notes.Value.Releases.SkipWhile(release => ReleaseVersion.Read(release.Version) > current)];
+    public IReadOnlyList<Release> GetAll() =>
+    [
+        .. notes.Value.Releases
+            .SkipWhile(release => ReleaseVersion.Read(release.Version) > current)
+            .Select(release => release with { Changes = [.. release.Changes.Where(change => change.IsHere)] })
+            .Where(release => release.Changes.Count > 0),
+    ];
 
     public Task MarkAsSeenAsync() => store.SaveAsync(version);
 }

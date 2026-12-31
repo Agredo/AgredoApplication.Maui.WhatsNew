@@ -45,6 +45,7 @@ View models and services in projects of their own only need `AgredoApplication.W
 | `kind` | `feature`, `improvement` or `fix` |
 | `title` | optional, for a release and for a change |
 | `text` | what changed |
+| `platforms` | optional, for a change that only exists on some systems, such as `["android", "ios"]`. Also `maccatalyst`, `windows` and `linux` |
 
 A text is either one string for everybody or one per language. A language without a text of its own gets the English one, or else the first. The order of the releases does not matter.
 

@@ -74,7 +74,11 @@ public sealed class ReleaseNotes
         }
 
         var text = ReadText(change, "text");
-        return text.IsEmpty ? throw new FormatException("A change has no text.") : new Change(value, text) { Title = ReadText(change, "title") };
+        return text.IsEmpty ? throw new FormatException("A change has no text.") : new Change(value, text)
+        {
+            Title = ReadText(change, "title"),
+            Platforms = change.TryGetProperty("platforms", out var platforms) ? [.. platforms.EnumerateArray().Select(platform => platform.GetString()!)] : [],
+        };
     }
 
     /// <summary>Either one text for all languages or one for each.</summary>
