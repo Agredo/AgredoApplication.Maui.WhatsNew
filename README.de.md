@@ -4,7 +4,7 @@
 
 Ein „Was ist neu?“-Dialog für .NET MAUI. Nach einem Update zeigt er einmal die Neuigkeiten, auch die der Versionen, die jemand übersprungen hat. Die Texte stehen in einer JSON-Datei in deiner App, in beliebig vielen Sprachen.
 
-<!-- picture -->
+<img src="https://raw.githubusercontent.com/Agredo/AgredoApplication.Maui.WhatsNew/main/docs/dialog.png" width="480" alt="Der Dialog mit den Neuigkeiten einer Version, sortiert nach neu, verbessert und behoben">
 
 ## Einrichten
 

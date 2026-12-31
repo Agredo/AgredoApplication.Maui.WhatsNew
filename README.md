@@ -4,7 +4,7 @@
 
 A “What’s new” dialog for .NET MAUI. After an update it shows the release notes once, including those of versions the user has skipped. The notes are a JSON file in your app, in as many languages as you like.
 
-<!-- picture -->
+<img src="https://raw.githubusercontent.com/Agredo/AgredoApplication.Maui.WhatsNew/main/docs/dialog.png" width="480" alt="The dialog with the notes of a version, grouped into new, improved and fixed">
 
 ## Setup
 
